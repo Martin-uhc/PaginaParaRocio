@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Compara seis tablets Wi-Fi por precio, pantalla, rendimiento, batería y actualizaciones.">
+    <title>Comparador de tablets</title>
+    <link rel="stylesheet" href="Estilos.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="page-width brand">
+            <span class="brand-icon" aria-hidden="true"></span>
+            Comparador de tablets
+        </div>
+    </header>
+
+    <main class="page-width">
+        <section aria-labelledby="selection-title">
+            <div class="intro">
+                <h1 id="selection-title">Comparador de Tablets para la mejor novia del mundo 🩷&nbsp;🩷</h1>
+                <p>Selecciona dos modelos para ver sus especificaciones lado a lado.</p>
+                <p>Te quiero muchooo</p>
+            </div>
+
+            <ul class="tablet-grid" aria-label="Modelos disponibles">
+                <li>
+                    <button class="tablet" type="button" data-model="samsung-tab-s10-lite" aria-pressed="false">
+                        <span class="tablet-photo">
+                            <img src="img/samsung-tab-s10-lite.jpg" alt="" width="360" height="210">
+                        </span>
+                        <span class="tablet-name">Samsung Galaxy Tab S10 Lite</span>
+                        <span class="tablet-check" aria-hidden="true"></span>
+                    </button>
+                </li>
+                <li>
+                    <button class="tablet" type="button" data-model="xiaomi-pad-7" aria-pressed="false">
+                        <span class="tablet-photo">
+                            <img src="img/xiaomi-pad-7.jpg" alt="" width="360" height="210">
+                        </span>
+                        <span class="tablet-name">Xiaomi Pad 7</span>
+                        <span class="tablet-check" aria-hidden="true"></span>
+                    </button>
+                </li>
+                <li>
+                    <button class="tablet" type="button" data-model="samsung-tab-a11-plus" aria-pressed="false">
+                        <span class="tablet-photo">
+                            <img src="img/samsung-tab-a11-plus.jpg" alt="" width="360" height="210">
+                        </span>
+                        <span class="tablet-name">Samsung Galaxy Tab A11+</span>
+                        <span class="tablet-check" aria-hidden="true"></span>
+                    </button>
+                </li>
+                <li>
+                    <button class="tablet" type="button" data-model="redmi-pad-2-pro" aria-pressed="false">
+                        <span class="tablet-photo">
+                            <img src="img/redmi-pad-2-pro.jpg" alt="" width="360" height="210">
+                        </span>
+                        <span class="tablet-name">Xiaomi Redmi Pad 2 Pro</span>
+                        <span class="tablet-check" aria-hidden="true"></span>
+                    </button>
+                </li>
+                <li>
+                    <button class="tablet" type="button" data-model="lenovo-idea-tab-plus" aria-pressed="false">
+                        <span class="tablet-photo">
+                            <img src="img/lenovo-idea-tab-plus.jpg" alt="" width="360" height="210">
+                        </span>
+                        <span class="tablet-name">Lenovo Idea Tab Plus</span>
+                        <span class="tablet-check" aria-hidden="true"></span>
+                    </button>
+                </li>
+                <li>
+                    <button class="tablet" type="button" data-model="apple-ipad-a16" aria-pressed="false">
+                        <span class="tablet-photo">
+                            <img src="img/apple-ipad-a16.jpg" alt="" width="360" height="210">
+                        </span>
+                        <span class="tablet-name">Apple iPad A16 (2025)</span>
+                        <span class="tablet-check" aria-hidden="true"></span>
+                    </button>
+                </li>
+            </ul>
+
+            <div class="selection-bar">
+                <div role="status" aria-atomic="true">
+                    <p id="selection-count">0 de 2 seleccionadas</p>
+                    <p id="selection-help">Selecciona dos tablets para continuar.</p>
+                </div>
+                <button class="compare-button" id="compare-button" type="button" disabled>
+                    Comparar <span aria-hidden="true">→</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="comparison" id="comparison" aria-labelledby="comparison-title" hidden>
+            <div class="comparison-header">
+                <h2 id="comparison-title" tabindex="-1">Comparativa</h2>
+                <button class="reset-button" id="reset-button" type="button">Comparar otros modelos</button>
+            </div>
+            <div class="table-frame">
+                <table aria-labelledby="comparison-title">
+                    <thead>
+                        <tr>
+                            <th scope="col">Especificación</th>
+                            <th scope="col" id="first-model"></th>
+                            <th scope="col" id="second-model"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Precio orientativo</th><td></td><td></td></tr>
+                        <tr><th scope="row">Pantalla</th><td></td><td></td></tr>
+                        <tr><th scope="row">Procesador y memoria</th><td></td><td></td></tr>
+                        <tr><th scope="row">Batería y carga</th><td></td><td></td></tr>
+                        <tr><th scope="row">Parches de seguridad hasta</th><td></td><td></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <noscript><p>Activa JavaScript en tu navegador para comparar las tablets.</p></noscript>
+    </main>
+
+    <script>
+        const specifications = {
+            "samsung-tab-s10-lite": [
+                "335 €",
+                "10,9″ · 2112 × 1320 · 90 Hz",
+                "Exynos 1380 · 6 GB / 128 GB · microSD",
+                "8.000 mAh · 25 W",
+                "Agosto de 2032"
+            ],
+            "xiaomi-pad-7": [
+                "325 €",
+                "11,2″ · 3200 × 2136 · 144 Hz",
+                "Snapdragon 7+ Gen 3 · 8 GB / 256 GB",
+                "8.850 mAh · 45 W",
+                "Marzo de 2031"
+            ],
+            "samsung-tab-a11-plus": [
+                "299 €",
+                "11″ · 1920 × 1200 · 90 Hz",
+                "Dimensity 7300 · 6 GB / 128 GB · microSD",
+                "7.040 mAh · 25 W",
+                "Noviembre de 2032"
+            ],
+            "redmi-pad-2-pro": [
+                "300 €",
+                "12,1″ · 2560 × 1600 · 120 Hz",
+                "Snapdragon 7s Gen 4 · 8 GB / 256 GB · microSD",
+                "12.000 mAh · 33 W",
+                "Octubre de 2032"
+            ],
+            "lenovo-idea-tab-plus": [
+                "329 €",
+                "12,1″ · 2560 × 1600 · 90 Hz",
+                "Dimensity 6400 · 8 GB / 256 GB · microSD",
+                "10.200 mAh · 45 W",
+                "Septiembre de 2029"
+            ],
+            "apple-ipad-a16": [
+                "349 € en oferta anterior · desde 451 € nuevo",
+                "11″ · 2360 × 1640 · 60 Hz",
+                "Apple A16 · 6 GB / 128 GB",
+                "28,93 Wh · hasta 10 h de vídeo o navegación por Wi‑Fi",
+                "Al menos marzo de 2030, según la declaración de Apple para Reino Unido."
+            ]
+        };
+
+        const tablets = document.querySelectorAll(".tablet");
+        const selected = [];
+        const compareButton = document.querySelector("#compare-button");
+        const resetButton = document.querySelector("#reset-button");
+        const selectionCount = document.querySelector("#selection-count");
+        const selectionHelp = document.querySelector("#selection-help");
+        const comparison = document.querySelector("#comparison");
+        const comparisonTitle = document.querySelector("#comparison-title");
+        const modelHeadings = [
+            document.querySelector("#first-model"),
+            document.querySelector("#second-model")
+        ];
+        const rows = comparison.querySelectorAll("tbody tr");
+
+        const selectionMessages = [
+            "Selecciona dos tablets para continuar.",
+            "Selecciona una tablet más.",
+            "Pulsa en una tablet seleccionada para quitarla."
+        ];
+
+        tablets.forEach((tablet) => {
+            tablet.addEventListener("click", () => {
+                const index = selected.indexOf(tablet);
+
+                if (index >= 0) {
+                    selected.splice(index, 1);
+                } else if (selected.length < 2) {
+                    selected.push(tablet);
+                }
+
+                updateSelection();
+            });
+        });
+
+        function updateSelection() {
+            const ready = selected.length === 2;
+            tablets.forEach((card) => {
+                const isSelected = selected.includes(card);
+                card.setAttribute("aria-pressed", String(isSelected));
+                card.disabled = ready && !isSelected;
+            });
+
+            compareButton.disabled = !ready;
+            selectionCount.textContent = selected.length + " de 2 seleccionadas";
+            selectionHelp.textContent = selectionMessages[selected.length];
+            comparison.hidden = true;
+        }
+
+        resetButton.addEventListener("click", () => {
+            selected.length = 0;
+            updateSelection();
+            tablets[0].focus();
+        });
+
+        compareButton.addEventListener("click", () => {
+            if (selected.length !== 2) return;
+
+            selected.forEach((tablet, column) => {
+                const model = tablet.dataset.model;
+                modelHeadings[column].textContent = tablet.querySelector(".tablet-name").textContent;
+                rows.forEach((row, index) => {
+                    const cell = row.cells[column + 1];
+                    cell.textContent = specifications[model][index];
+
+                    if (model === "apple-ipad-a16" && index === rows.length - 1) {
+                        const source = document.createElement("a");
+                        source.href = "https://www.notebookcheck.net/Apple-iPad-11-2025.984934.0.html";
+                        source.textContent = "Fuente";
+                        source.className = "table-source";
+                        cell.append(" ", source);
+                    }
+                });
+            });
+
+            comparison.hidden = false;
+            comparisonTitle.focus();
+        });
+    </script>
+</body>
+</html>
